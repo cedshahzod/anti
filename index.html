@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>SecurityPro: KRITIK XAVF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Nosifer&family=Roboto:wght@400;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #000;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* Terminal logs */
+    #terminal {
+      font-family: 'Share Tech Mono', monospace;
+      color: #ff0000;
+      font-size: 10px;
+      position: fixed;
+      top: 5px;
+      left: 5px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    #ransom-screen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #000;
+      z-index: 20000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 15px solid #600;
+    }
+
+    .terror-title {
+      font-family: 'Nosifer', cursive;
+      color: #f00;
+      font-size: 2.5rem;
+      text-shadow: 0 0 30px #f00;
+    }
+
+    .glitch { animation: glitch-anim 0.1s infinite; }
+    @keyframes glitch-anim {
+      0% { transform: skew(2deg); filter: invert(0); }
+      50% { transform: skew(-2deg); filter: invert(1); }
+      100% { transform: skew(1deg); filter: invert(0); }
+    }
+
+    .shake { animation: shake-anim 0.05s infinite; }
+    @keyframes shake-anim {
+      0% { transform: translate(1px, 1px); }
+      50% { transform: translate(-1px, -2px); }
+      100% { transform: translate(1px, 1px); }
+    }
+
+    .loading-bar {
+      width: 85%;
+      height: 20px;
+      background: #111;
+      border: 2px solid #f00;
+      margin-top: 25px;
+      overflow: hidden;
+    }
+    .loading-fill {
+      height: 100%;
+      background: #f00;
+      width: 0%;
+      box-shadow: 0 0 20px #f00;
+    }
+
+    #camera-flash {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: white;
+      z-index: 50000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="camera-flash"></div>
+  <div id="terminal"></div>
+
+  <!-- Bosh sahifa -->
+  <div id="main-content" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border-t-4 border-green-600 p-8 rounded shadow-2xl max-w-sm w-full text-center">
+      <div class="mb-4 text-green-500">
+        <svg class="w-16 h-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-black mb-2">SecurityPro AI</h1>
+      <p class="text-zinc-400 text-xs mb-6">Tizimingizda 27 ta kritik zaiflik aniqlandi. Himoyani yoqish orqali barcha viruslarni o'chirishingiz mumkin.</p>
+      
+      <button onclick="activateTerror()" class="w-full bg-green-600 hover:bg-green-500 text-black font-bold py-4 rounded uppercase transition-all shadow-lg active:scale-90">
+        Himoyani Yoqish
+      </button>
+    </div>
+  </div>
+
+  <!-- Terror Ekran -->
+  <div id="ransom-screen">
+    <h1 class="terror-title glitch">TIZIM BUZILDI</h1>
+    <p class="text-red-600 font-bold mt-4 animate-pulse">SIZNING BARCHA SIRLARINGIZ ENDI BIZNING QO'LIMIZDA!</p>
+    
+    <div class="mt-6 p-4 bg-red-950/30 border border-red-500 text-left w-full max-w-md font-mono text-[10px] text-red-400">
+      <div id="live-info"></div>
+    </div>
+
+    <div class="loading-bar">
+      <div id="progress" class="loading-fill"></div>
+    </div>
+    <div class="mt-2 text-red-500 font-mono text-[10px]" id="status-msg">Yuklanmoqda...</div>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTerrorSound() {
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      oscillator.type = 'sawtooth';
+      oscillator.frequency.setValueAtTime(150, audioCtx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 2);
+      
+      gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 2);
+    }
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU'; // O'zbek tili uchun ko'pincha rus yoki turk tili yaqin keladi, lekin rus tilida dahshatliroq chiqadi
+      utterance.pitch = 0.1; // Juda past ovoz (dahshatli)
+      utterance.rate = 0.8;  // Sekinroq gapirish
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function activateTerror() {
+      // Fullscreen
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+
+      // Ovozli boshlanish
+      playTerrorSound();
+      speak("Система взломана. Все ваши файлы теперь принадлежат нам. Не выключайте устройство.");
+
+      // Flash
+      const flash = document.getElementById('camera-flash');
+      flash.style.display = 'block';
+      setTimeout(() => flash.style.display = 'none', 150);
+
+      // Ekranni o'zgartirish
+      setTimeout(() => {
+        document.getElementById('main-content').style.display = 'none';
+        document.getElementById('ransom-screen').style.display = 'flex';
+        document.body.classList.add('shake');
+        
+        startHackingProcess();
+      }, 1000);
+    }
+
+    function startHackingProcess() {
+      const info = document.getElementById('live-info');
+      const prog = document.getElementById('progress');
+      const status = document.getElementById('status-msg');
+      
+      let val = 0;
+      const logs = [
+        "IP Manzil aniqlandi: 178.218.201.12",
+        "Galereya (1.2GB) yuklanmoqda...",
+        "Kontaktlar serverga yuborildi.",
+        "Telegram parollari buzilmoqda...",
+        "Kamera faollashtirildi.",
+        "Tizim fayllari o'chirilmoqda..."
+      ];
+
+      const interval = setInterval(() => {
+        val += 0.5;
+        prog.style.width = val + "%";
+        
+        if (Math.floor(val) % 15 === 0) {
+          const logEntry = document.createElement('div');
+          logEntry.innerText = "> " + logs[Math.floor(val/17)] || "ALVIDO!";
+          info.appendChild(logEntry);
+          status.innerText = logEntry.innerText;
+          
+          // Har bir bosqichda signal ovozi
+          playTerrorSound();
+        }
+
+        if (val >= 100) {
+          clearInterval(interval);
+          speak("Прощайте. Ваши данные удалены.");
+          setTimeout(() => {
+             document.body.innerHTML = "<div style='background:black; color:red; height:100vh; display:flex; align-items:center; justify-content:center; font-family:Nosifer; font-size:3rem; text-align:center;'>TIZIM O'CHIRILDI<br><span style='font-size:1rem; color:white; font-family:sans-serif;'>ERROR: 0x0000000FF</span></div>";
+          }, 2000);
+        }
+      }, 70);
+    }
+
+    // Bloklash
+    window.onbeforeunload = () => "DIQQAT! Qurilma nazorat ostida!";
+    history.pushState(null, null, location.href);
+    window.onpopstate = () => history.pushState(null, null, location.href);
+  </script>
+</body>
+</html>
